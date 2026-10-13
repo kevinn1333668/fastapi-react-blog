@@ -8,7 +8,7 @@ import {
   useSubmit,
 } from "react-router-dom";
 import { ImagePlus, Upload, X } from "lucide-react";
-import { API_BASE } from "../api/posts";
+import { API_BASE } from "../config/api";
 
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import Lightbox from "yet-another-react-lightbox";
 import { MessageCircle } from "lucide-react";
-import { API_BASE } from "../api/posts";
+import { API_BASE } from "../config/api";
 import PostActionsMenu from "./PostActionsMenu";
 import CommentsPanel from "./CommentsPanel";
 import HighlightedText from "./HighlightedText";

@@ -1,13 +1,5 @@
-import { redirect } from "react-router-dom";
-import { API_BASE, getStoredToken } from "./auth";
+import { API_BASE } from "../config/api";
 import { apiFetch } from "./client";
-import {
-  ensureAdminAccess,
-  handleApiGuardError,
-  isAdminUser,
-} from "./guards";
-
-export { API_BASE };
 
 export async function fetchPostsPage({ limit = 10, offset = 0 } = {}) {
   const url = new URL(`${API_BASE}/posts`);
@@ -23,33 +15,6 @@ export async function fetchPostsPage({ limit = 10, offset = 0 } = {}) {
 
   return res.json();
 }
-
-export async function homePostsLoader() {
-  if (!getStoredToken()) {
-    throw redirect("/login");
-  }
-  if (isAdminUser()) {
-    throw redirect("/settings");
-  }
-  try {
-    return await fetchPostsPage({ limit: 10, offset: 0 });
-  } catch (err) {
-    handleApiGuardError(err);
-  }
-}
-
-export async function adminPostsLoader() {
-  ensureAdminAccess();
-  try {
-    const data = await fetchPostsPage({ limit: 50, offset: 0 });
-    return data.items ?? [];
-  } catch (err) {
-    handleApiGuardError(err);
-  }
-}
-
-/** @deprecated use adminPostsLoader for /settings */
-export const postsLoader = adminPostsLoader;
 
 export async function createPost(content, isPublished = true, imageUrls = []) {
   const res = await apiFetch("/admin/posts", {
@@ -128,23 +93,4 @@ export async function deletePost(postId) {
   }
 
   return true;
-}
-
-export async function changePostLoader({ request }) {
-  ensureAdminAccess();
-  const url = new URL(request.url);
-  const postId = url.searchParams.get("postId");
-
-  if (!postId) {
-    throw redirect("/settings");
-  }
-
-  try {
-    return await fetchPostById(postId);
-  } catch (err) {
-    if (err.status === 404) {
-      throw redirect("/settings");
-    }
-    handleApiGuardError(err);
-  }
 }

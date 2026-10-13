@@ -1,7 +1,4 @@
-import { redirect } from "react-router-dom";
 import { apiFetch } from "./client";
-import { ensureAdminAccess, handleApiGuardError } from "./guards";
-import { getStoredToken } from "./auth";
 
 export async function fetchPublishedQuizzes() {
   const res = await apiFetch("/quizzes");
@@ -117,57 +114,4 @@ export async function deleteQuiz(quizId) {
     throw err;
   }
   return true;
-}
-
-export async function quizzesLoader() {
-  if (!getStoredToken()) {
-    throw redirect("/login");
-  }
-  try {
-    return await fetchPublishedQuizzes();
-  } catch (err) {
-    handleApiGuardError(err);
-  }
-}
-
-export async function quizTakeLoader({ params }) {
-  if (!getStoredToken()) {
-    throw redirect("/login");
-  }
-  try {
-    return await fetchQuizForUser(params.id);
-  } catch (err) {
-    if (err.status === 404) {
-      throw redirect("/quizzes");
-    }
-    handleApiGuardError(err);
-  }
-}
-
-export async function adminQuizzesLoader() {
-  ensureAdminAccess();
-  try {
-    return await fetchAdminQuizzes();
-  } catch (err) {
-    handleApiGuardError(err);
-  }
-}
-
-export async function changeQuizLoader({ request }) {
-  ensureAdminAccess();
-  const url = new URL(request.url);
-  const quizId = url.searchParams.get("quizId");
-
-  if (!quizId) {
-    throw redirect("/settings/quizzes");
-  }
-
-  try {
-    return await fetchAdminQuizById(quizId);
-  } catch (err) {
-    if (err.status === 404) {
-      throw redirect("/settings/quizzes");
-    }
-    handleApiGuardError(err);
-  }
 }

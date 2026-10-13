@@ -1,4 +1,5 @@
-import { API_BASE, getStoredToken, clearSession } from "./auth";
+import { API_BASE } from "../config/api";
+import { getStoredToken, clearSession } from "./auth";
 
 export class AuthError extends Error {
   constructor(code) {
