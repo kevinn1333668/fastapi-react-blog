@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply text-slate-800 accent-blue-700; }
+  h1, h2, h3, legend { @apply text-blue-950; }
+  :where(a, button, input, select, textarea):focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-700;
+  }
+}
+
+@layer components {
+  .surface { @apply rounded-2xl bg-white shadow-sm ring-1 ring-black/5; }
+  .editor { @apply surface space-y-5 p-4 sm:p-6; }
+  .field {
+    @apply block min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50/60 px-3 py-2.5 text-slate-900 placeholder:text-slate-500 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-100;
+  }
+  .primary-action {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .auth-page {
+    background: url("/study-pattern.svg") center / 420px auto repeat, linear-gradient(145deg, #cce4ff, #eef5ff 55%, #d7e7fc);
+  }
+}
+
+.post-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 450px;
+}
+
+main {
+  overflow-wrap: anywhere;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (max-width: 1024px), (any-pointer: coarse) {
+  #root :where(button, input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    min-height: 44px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #root button {
+    min-width: 44px;
+  }
+
+  #root :where(input, textarea, select) {
+    font-size: 1rem;
+  }
+
+  #root :where(input[type="checkbox"], input[type="radio"]) {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+  }
+
+  #root label:has(input:is([type="checkbox"], [type="radio"])) {
+    min-height: 44px;
+  }
+
+  main nav :where(a, span) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 639px) {
+  main h1 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  main h1 {
+    margin-bottom: 0.75rem;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  main .post-search {
+    position: static;
+  }
+
+  #root [role="dialog"] textarea {
+    max-height: 28dvh;
+  }
+}
